@@ -1,17 +1,17 @@
 package simulador;
 
+import java.io.IOException;
+import java.nio.file.Path;
+import simulador.carga.Carga;
+import simulador.carga.LeitorCSV;
 import simulador.modelo.PCB;
 
 public class Main {
-    public static void main(String[] args) {
-        PCB p1 = new PCB(1, 0, 1);
-        p1.adicionarThread(1, 0, 1, 3);
-        p1.adicionarThread(2, 0, 1, 2);
-
-        System.out.println("Demanda: " + p1.getDemanda());
-        p1.getThreads().get(0).executar(1);
-        System.out.println("Restante: " + p1.getRestante());
-        p1.reiniciar();
-        System.out.println("Apos reiniciar: " + p1.getRestante());
+    public static void main(String[] args) throws IOException {
+        Carga carga = LeitorCSV.ler(Path.of("dados/secao5.csv"));
+        for (PCB p : carga.processos()) {
+            System.out.println("P" + p.getPid() + ": " + p.getThreads().size()
+                + " thread(s), demanda " + p.getDemanda());
+        }
     }
 }
